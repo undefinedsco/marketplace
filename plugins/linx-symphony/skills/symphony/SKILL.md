@@ -225,6 +225,32 @@ When Symphony is active in Codex:
 - If no worker surface is available, simulate the mode locally and say that full
   delegation is unavailable.
 
+## SuperAgent Operating Discipline
+
+When coordinating parallel execution across workers or repositories, apply these
+operating rules alongside the Control Lane and Hard Rules above:
+
+- **Coordinator role**: Limit the coordinator to decomposition, dispatch,
+  independent verification, and reconciliation. Do not write product code
+  directly.
+- **Mandatory independent verification**: Every implementation PR requires an
+  explicit `APPROVE` from an independent verifier worker (not the author).
+  Green CI alone is not done; completion requires real-device or cloud Pod
+  user-facing availability backed by recorded evidence.
+- **Merge and approval boundary**: Ordinary PRs may merge directly into
+  `staging` (or `main` when it has no automatic release pipeline) once checks
+  pass and independent review gives `APPROVE`. Ask the user only for formal
+  releases/production deploys, spending money, deleting data, or actions that
+  require the user personally.
+- **Release cadence**: Parallelize development, batch and queue releases, and
+  do not interrupt an RC currently under verification.
+- **Dispatch priority**: Prefer `xpod` so tasks and results persist in the Pod
+  (`xpod task run` / `xpod superagent`). When falling back temporarily to
+  built-in subagents because the Pod runtime is not ready, state the reason
+  explicitly.
+- **Reporting format**: Summarize global status with a concise three-column
+  table: `Working` / `Blocked` / `Needs Decision`.
+
 ## Control Records
 
 Treat Symphony docs as control records, not essays. Keep them readable for

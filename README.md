@@ -8,6 +8,23 @@ Undefineds repositories; the current `solid-modeling` plugin is sourced from
 
 ## Install
 
+Antigravity (`~/.gemini/config/plugins/`):
+
+Antigravity loads plugins whose root directory contains a `plugin.json` manifest
+(`linx-symphony` ships one directly; `xpod-cli` can be installed from
+`undefinedsco/xpod` at `v0.4.49` once its root manifest is present or copied
+alongside its `skills/` directory):
+
+```bash
+mkdir -p ~/.gemini/config/plugins
+git clone --depth 1 --branch main https://github.com/undefinedsco/marketplace.git /tmp/undefineds-marketplace
+cp -R /tmp/undefineds-marketplace/plugins/linx-symphony ~/.gemini/config/plugins/linx-symphony
+
+git clone --depth 1 --branch v0.4.49 https://github.com/undefinedsco/xpod.git /tmp/undefineds-xpod
+cp -R /tmp/undefineds-xpod/plugins/xpod-cli ~/.gemini/config/plugins/xpod-cli
+rm -rf /tmp/undefineds-marketplace /tmp/undefineds-xpod
+```
+
 Codex:
 
 ```bash
