@@ -35,14 +35,14 @@
     },
     {
       "name": "xpod-cli",
-      "version": "0.3.16",
+      "version": "0.3.21",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/undefinedsco/xpod.git",
         "path": "plugins/xpod-cli",
-        "ref": "v0.3.16"
+        "ref": "v0.4.49"
       },
-      "description": "Spec-aligned Xpod CLI guidance for Solid Pod resource operations, server administration, auth, and model-boundary reviews.",
+      "description": "Spec-aligned Xpod CLI guidance for Solid Pod resource/RDF/obj/secret operations, server administration, multi-device mesh onboarding, headless runner, device pairing/concurrency, and host harness sessions (scan/sync/list/continue).",
       "author": {
         "name": "Undefineds",
         "email": "developer@undefineds.co"
@@ -52,10 +52,14 @@
         "solid",
         "pod",
         "cli",
-        "server"
+        "server",
+        "mesh",
+        "runner",
+        "device",
+        "sessions"
       ],
       "category": "development",
-      "homepage": "https://github.com/undefinedsco/xpod/tree/v0.3.16/plugins/xpod-cli"
+      "homepage": "https://github.com/undefinedsco/xpod/tree/v0.4.49/plugins/xpod-cli"
     },
     {
       "name": "linx-capture",
@@ -81,7 +85,7 @@
     },
     {
       "name": "linx-symphony",
-      "version": "0.3.31",
+      "version": "0.3.32",
       "source": {
         "source": "local",
         "path": "./plugins/linx-symphony"

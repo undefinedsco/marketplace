@@ -1,0 +1,17 @@
+{
+  "name": "linx-symphony",
+  "displayName": "LinX Symphony",
+  "version": "0.3.32",
+  "description": "Portable LinX Symphony skill for system evolution, worker coordination, and Delivery feedback.",
+  "author": {
+    "name": "Undefineds",
+    "url": "https://github.com/undefinedsco"
+  },
+  "homepage": "https://github.com/undefinedsco/marketplace/tree/main/plugins/linx-symphony",
+  "repository": "https://github.com/undefinedsco/marketplace",
+  "suggestedPrompts": [
+    "Use $symphony to coordinate this work.",
+    "Review this delivery through Symphony.",
+    "Summarize global progress in Working / Blocked / Needs Decision."
+  ]
+}
