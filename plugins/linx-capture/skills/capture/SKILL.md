@@ -47,6 +47,13 @@ Keep the user's own words next to your summary, with a link to where they were
 said. When something changes, update the record and mark the old one superseded;
 do not keep two versions as if both were true.
 
+## The Pod Is The Memory
+
+There is no separate memory. Messages, files, tasks, contacts, favourites, and
+wiki pages in the Pod are all things you may remember and use. Write a note only
+for what matters and is not there yet; do not copy what another resource already
+holds.
+
 ## How To Write
 
 Use `xpod` as the Pod tool surface. Prefer modeled object commands when
