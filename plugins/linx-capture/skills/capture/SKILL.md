@@ -1,57 +1,69 @@
 ---
 name: capture
-description: Use when the current AI needs to decide whether a user message contains a durable idea, decision, preference, memory, research finding, or project rule worth saving to the user's Pod. The AI decides; the shell must not pre-classify ordinary chat with keyword heuristics.
+description: Use when a conversation contains anything that matters to the user and would be a loss if forgotten, in work or in life - decisions, preferences, commitments, dates, people, plans, worries, corrections, judgments, ideas, findings, project rules - so it can be kept in the user's Pod. The AI decides; the shell must not pre-classify ordinary chat with keyword heuristics.
 ---
 
 # Capture
 
 Capture is an AI judgment workflow, not a shell keyword detector.
 
-Use this skill when the current conversation may contain something durable:
+Keep whatever matters to the user, not only what changes a system. Ask one
+question: **would the user mind if this were lost, or if they had to say it
+again?** If yes, it counts, whatever the subject. For example:
 
-- a product or architecture idea;
-- a design decision or rejected alternative;
-- a user preference, personal rule, or recurring instruction;
-- a research finding with provenance;
-- an important project context note;
+- decisions, with the reason and what was rejected;
+- preferences, habits, dislikes, and recurring instructions;
+- corrections of the AI, and every case the user judged themselves;
+- commitments and dates: what the user promised, what others promised them,
+  what an AI promised and has not done yet;
+- people who matter to them, and how they relate to the user;
+- plans, goals, worries, and things they keep coming back to;
+- events in their life that later conversations should know about;
+- ideas, requirements, research findings with provenance, project context;
+- questions left open and requests not finished;
 - an explicit request such as “记下来”, “保存”, “抓进 Pod”, “capture this”.
 
-Do not capture ordinary exploratory chat, transient commands, social chatter, or
-statements whose meaning is still unclear.
+Something said in passing counts when it matters. Something said at length does
+not count when it does not.
+
+Leave out transient commands, small talk that nobody would miss, and your own
+guesses about the user. Never keep passwords, tokens, or one-time codes. Keep
+about other people only what the user needs to remember.
 
 ## Decision Rule
 
 The active AI decides whether to capture based on current context. Do not rely on
 literal trigger words such as “是不是”, “应该”, “maybe”, or “idea” by themselves.
-A capture is appropriate only when saving the statement would improve future
-recall, planning, personalization, or system evolution.
 
-When unsure, ask one concise clarification or continue the conversation without
-capturing. Do not announce internal classification unless the user asked about
-capture.
+Do not wait to be asked, and do not ask the user to sort or classify. When it is
+clear that something matters but not what it means, keep it as unsettled, in the
+user's own words, instead of dropping it. Ask only when the meaning changes what
+should be done next.
+
+Before ending a longer piece of work, look back over what the user said and check
+that nothing that matters is missing.
+
+Keep the user's own words next to your summary, with a link to where they were
+said. When something changes, update the record and mark the old one superseded;
+do not keep two versions as if both were true.
 
 ## How To Write
 
 Use `xpod` as the Pod tool surface. Prefer modeled object commands when
 available. Do not hand-write Turtle for modeled product resources.
 
-## Consent Options
+## Consent
 
-Capture may decide that a durable write is desirable, but the write still needs
-the right authority. When no active CapturePolicy clearly grants the current
-case, prepare a dry-run plan and ask the user with exactly these choices:
+The Pod belongs to the user and is private by default, so keeping something there
+for them needs no question each time. Asking about every item costs more
+attention than it saves.
 
-- agree: commit this capture once.
-- deny: do not commit it. If a host already made an optimistic or pending write,
-  rollback or mark it rejected.
-- long-term agree: commit this capture and create/update a scoped CapturePolicy
-  so similar future captures can proceed without asking again.
+- Keep it, and say so in half a sentence when the user would want to know.
+- When the user objects, undo it, and do not keep that kind of thing again.
+- Ask first only when the record would be readable by somebody else than the
+  user, or when it would overwrite what the user wrote themselves.
 
-Do not commit a modeled Pod write before the user answers unless an explicit
-policy already covers the same scope, type, risk, and target. If the user denies,
-stop and do not restate the same proposal. If the user chooses long-term agree,
-record the policy scope narrowly: actor, project/chat/thread when known, record
-type, target collection, and allowed confidence/risk boundary.
+An active CapturePolicy that is narrower than this wins.
 
 ## Login And No-Login Behavior
 
@@ -111,9 +123,13 @@ xpod obj upsert --schema <schema-or-alias> --from - --dry-run --json
 
 When using `--from -`, send JSONL: one JSON object per line. Do not pipe pretty multi-line JSON unless xpod explicitly adds non-JSONL stdin support.
 
-Use the dry-run result to show the planned resource URI, subject IRI,
-document/source path, warnings, and validation errors before commit. Commit only
-through the modeled object surface after the plan is valid.
+Check the dry-run result (planned resource URI, subject IRI, document/source path,
+warnings, and validation errors) before commit. Commit only through the modeled
+object surface after the plan is valid.
+
+Not every released xpod has `xpod obj`. When it is missing, say that the item is
+not in the Pod yet and keep it in the host's pending record. Project matters can
+go to the project's control record in the Pod in the meantime.
 
 If no discovered record type matches the durable signal, create the host's local
 pending/outbox record when available, or use the discovered `CaptureDraft` or
