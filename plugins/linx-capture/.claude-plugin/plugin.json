@@ -17,6 +17,7 @@
     "pod"
   ],
   "skills": [
-    "./skills/capture"
+    "./skills/capture",
+    "./skills/wiki"
   ]
 }
