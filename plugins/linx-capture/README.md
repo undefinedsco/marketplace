@@ -1,11 +1,10 @@
 # LinX Capture
 
-Portable Capture skill for deciding whether conversation facts should become durable user-owned context.
+Two skills that let an AI remember for its user, in the user's own Pod.
 
-Use it for ideas, preferences, decisions, findings, project rules, and explicit save requests. It is independent from Symphony; Symphony may use Capture, but does not own it.
+- **capture** decides whether something in a conversation is worth keeping, and what it is.
+- **wiki** decides where and how it is written, keeps short linked Markdown pages with their history, and looks things up before the user is asked again.
 
-Capture can run without login. In LinX, use `/login` or `linx login` when Pod
-persistence is needed; before login LinX may keep pending local-first capture
-records for later Pod replay. In Codex or Claude Code, use `xpod auth login`
-for direct Pod writes; without xpod auth, keep a local note/report and do not
-claim the item was saved to the Pod.
+Conversations and files are raw data. What is on a wiki page is what the AI remembers.
+
+They need `xpod` and a login (`xpod login`), or a host with its own Pod file tools such as LinX. Without either, nothing is kept and the AI has to say so.
