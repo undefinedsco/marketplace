@@ -131,48 +131,20 @@ Not every released xpod has `xpod obj`. When it is missing, say that the item is
 not in the Pod yet and keep it in the host's pending record. Project matters can
 go to the project's control record in the Pod in the meantime.
 
-If no discovered record type matches the durable signal, create the host's local
-pending/outbox record when available, or use the discovered `CaptureDraft` or
-`ModelingProposal` fallback descriptors when xpod exposes them. If the current
-xpod version does not expose discovery or a suitable modeled command, report the
-blocker instead of inventing a path.
+## When No Type Fits
 
-## Modeling Questions
+Nothing is dropped because no type fits. A note is free text: keep the user's
+words, a summary, where it was said, and who or what it is about.
 
-Do not invent fields for a missing user-defined type. When discovery shows that
-the user's intended type does not exist or is inactive, ask the user for the
-minimum modeling shape before committing the final semantic record.
+- A matching type exists: write that record and link the note to it.
+- The type fits but a detail has no field: leave the detail in the note or in
+  the body of the page. Do not put it into a field that means something else.
+- One sentence touches several things: keep several records and link them.
+- No type exists: the note is enough, and it is not unfinished.
 
-Always ask the user for the minimum modeling shape:
-
-- record type name;
-- required fields;
-- optional fields;
-- target collection/folder policy;
-- whether similar records should be captured automatically.
-
-Use ModelingProposal only as a reviewable fallback for the missing model, not as
-the final business record. Examples: Grill Me and Trellis are external products
-for a product watchlist, not as an Idea. Ask for the product/watchlist shape
-before creating product rows; do not guess fields from memory.
-
-## Modeling And Rows Are Separate
-
-Keep schema/model proposals separate from concrete instance rows.
-
-ModelingProposal describes the descriptor only: type name, display label,
-storage/id rules, required fields, optional fields, relations, and folder
-policy. Do not put example rows, seed rows, initialRows, or concrete product instances inside proposedFields.
-
-When the user mentions concrete instances while defining a missing type, create
-separate pending row candidates for those instances. Mark them as row candidate
-records and link them to the ModelingProposal. Do not promote row candidates
-until the descriptor is active.
-
-Example: Trellis and Grill Me may motivate a Watching Product model, but the
-ModelingProposal must contain only the WatchedProduct descriptor. Trellis and
-Grill Me belong in separate pending row candidates until WatchedProduct is an
-active descriptor.
+Do not ask the user for field names or a schema. Propose a new type to the
+shared models only when the same kind of thing keeps coming up and has to be
+found, sorted, or reminded of by it. Do not invent types or fields yourself.
 
 ## Reporting
 
