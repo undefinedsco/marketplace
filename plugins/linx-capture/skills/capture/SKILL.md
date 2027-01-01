@@ -16,6 +16,8 @@ it again?** If yes, it counts, whatever the subject. For example:
 - decisions, with the reason and what was rejected;
 - preferences, habits, dislikes, and recurring instructions;
 - corrections of the AI, and every case the user judged themselves;
+- what the user lets an AI do without asking, and under which condition;
+- what annoys them, and what they want gone;
 - commitments and dates: what the user promised, what others promised them,
   what an AI promised and has not done yet;
 - people who matter to them, and how they relate to the user;
@@ -51,8 +53,9 @@ When it is clear that something matters but not what it means, keep it as
 unsettled instead of dropping it. Ask only when the meaning changes what to do
 next.
 
-Before you end a longer piece of work, look back over what the user said and
-check that nothing that matters is missing.
+Before you end a longer piece of work, go through what the user said again, one
+message after the other up to the last one. For each, either its point is kept or
+you know why nobody would miss it.
 
 ## What To Hand Over
 

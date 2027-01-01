@@ -10,8 +10,9 @@ searched, but something counts as remembered only when it is on a page.
 
 ## Where
 
-- The user's own pages: `wiki/<name>.md` in the Pod, listed in `wiki/index.md`.
+- The user's own pages: `wiki/<name>.md` in the Pod.
 - Pages of a project: `projects/<project>/wiki/<name>.md`.
+- One index for all of them: `wiki/index.md`.
 
 Pages are plain Markdown. Read and write them in the Pod directly:
 
@@ -44,7 +45,7 @@ For each thing that capture hands over:
 3. Change the text so that it says what holds now, in as few words as possible.
    Write a decision as a decision. Put what is really open under its own heading.
 4. Add one line to the history.
-5. Keep `index.md` up to date: one line per page, the name and what it is about.
+5. Keep `wiki/index.md` up to date: one line per page, the name and what it is about.
 
 Before you finish, go through what capture handed over and check that each thing
 can be found on a page or in a record. Write what is missing. When you change a
