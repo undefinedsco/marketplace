@@ -42,11 +42,20 @@ For each thing that capture hands over:
 2. When a task, contact, or other record fits, make that record, and only link
    to it from the page.
 3. Change the text so that it says what holds now, in as few words as possible.
+   Write a decision as a decision. Put what is really open under its own heading.
 4. Add one line to the history.
 5. Keep `index.md` up to date: one line per page, the name and what it is about.
 
+Before you finish, go through what capture handed over and check that each thing
+can be found on a page or in a record. Write what is missing. When you change a
+page, keep everything on it that still holds.
+
 Everything fits, because a page is free text. When something concerns several
 subjects, write it on each page it changes, and link the pages.
+
+Keep a page to one subject that could be read on its own, about a screen long.
+When it grows past that or holds several subjects, split it and link the parts.
+Never collect everything of a project or a day on one page.
 
 A page must be shorter than what it came from. When two statements contradict
 each other and it is not clear which holds, keep both with their source. Do not
@@ -67,7 +76,8 @@ Every page ends with its history, newest first:
 - v1 2027-01-02 不吃辣。“老王不吃辣，上次因为这个不高兴”（link）
 ```
 
-What was never written is version 0. When something was wrong or has changed,
+One line for one change, with only the words that show it. What was never written
+is version 0. When something was wrong or has changed,
 correct the text and add a version. The old statement stays only in the history.
 
 Use the language of the user.

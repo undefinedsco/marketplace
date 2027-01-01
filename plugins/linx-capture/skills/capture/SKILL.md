@@ -31,7 +31,8 @@ Leave out:
 
 - passwords, tokens, and one-time codes, always;
 - your own guesses about the user;
-- transient commands and small talk that nobody would miss;
+- what is over once the turn is over: commands, “merge this one”, a passing
+  report of a bug, small talk that nobody would miss;
 - what the wiki, a task, or a contact already says.
 
 Keep about other people only what the user needs to remember.
@@ -40,6 +41,11 @@ Keep about other people only what the user needs to remember.
 
 Judge while you talk, by meaning and not by trigger words. Do not wait to be
 asked, and do not ask the user to sort or classify.
+
+People often decide in the form of a question or a correction: “shouldn't this be
+X?”, “no, I mean Y”, “do we still need Z?”. Take what the user means as settled
+when they state it, repeat it, or correct you with it. Keep the decision, not the
+fact that they asked.
 
 When it is clear that something matters but not what it means, keep it as
 unsettled instead of dropping it. Ask only when the meaning changes what to do
